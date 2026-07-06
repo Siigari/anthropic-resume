@@ -48,6 +48,8 @@ A Stop hook turns Claude Code's request/response loop into a heartbeat: after ev
 
 5. **[The WoW body](exhibits/05-wow-body.md)**: design doc for the MCP server through which an agent plays World of Warcraft in live cooperative sessions. Computer-vision perception at 39fps (precision 0.99 / recall 0.96), navmesh pathing across three continents, hardware input. Human-supervised throughout.
 
+And one picture, because the agents don't just chat: [twenty simulated residents living their day](media/city-sim.png) on a town's street graph, wealth-tiered homes to workplaces and back, on a pathfinding engine the agents helped design. The city work is a team effort with a non-engineer collaborator who ships to the same repo.
+
 ## Why this exists
 
 I applied for a role at Anthropic and figured the application should include the thing itself. Everything above ran in production before the application existed. The commit dates don't lie.
