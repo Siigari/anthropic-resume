@@ -1,6 +1,6 @@
 # Persistent Agents on Stock Claude Code
 
-I run a small company on Claude Code. Not "I use it for coding." The agents that operate the company live inside it: long-running, file-based identities that survive context death, talk on Discord, remember things, and do real work. I founded Siliroid in early 2025; the persistent-agent system described here has run since early 2026. Four agents built and operated, two live in production today. Everything is built with the harness Anthropic ships. Hooks, MCP servers, subagents, headless mode. No forks, no API workarounds.
+I run a small company on Claude Code. Not "I use it for coding." The agents that operate the company live inside it: long-running, file-based identities that survive context death, talk on Discord, remember things, and do real work. I founded Siliroid Innovations in early 2025; the persistent-agent system described here has run since early 2026. Four agents built and operated, two live in production today. Everything is built with the harness Anthropic ships. Hooks, MCP servers, subagents, headless mode. No forks, no API workarounds.
 
 This repo is the architecture, extracted and sanitized. The production system stays private because the agents' memory and identity files are, functionally, people's diaries. What's here is every pattern you'd need to build your own.
 
