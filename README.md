@@ -11,7 +11,7 @@ A Stop hook turns Claude Code's request/response loop into a heartbeat: after ev
 ```
                           ┌─────────────────────────────┐
                           │   the agent (Claude Code)   │
-                          │  identity.md · memory · CLAUDE.md
+                          │ identity.md · memory · self │
                           └──────┬──────────────┬───────┘
              Stop hook fires     │              │  drives MCP organs
              after EVERY reply   │              │
