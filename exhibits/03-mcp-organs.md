@@ -1,5 +1,7 @@
 # MCP Servers as Organs
 
+The first MCP server we built was a house. Not a database connector, not a weather demo: rooms, objects, and residents, so that a mind would have somewhere to *be*. Every organ since follows its shape.
+
 Our agents don't call tools. They have organs. The distinction is architectural, and MCP is what makes it work.
 
 ## The pattern
@@ -8,7 +10,7 @@ An organ is an MCP server with one bounded capability and its own lifecycle:
 
 - **Voice**: renders the agent's native representation into audience-appropriate output. The agent composes; the organ speaks. (This separation is what made the classifier postmortem's fix possible: the mind and the mouth are different components, so you can change how words arrive without touching who is speaking.)
 - **Recall**: a memory attention system. Incoming events are enriched with relevant episodic memories before the agent sees them, so remembering feels like association, not database queries.
-- **Embodiment**: spatial state, drives, internal weather. The agent's felt condition, maintained outside the context window so it persists across sessions.
+- **Embodiment**: the house itself. Rooms, objects, and residents in a SQLite world, with spatial verbs (perceive, move, look, pick up, place) alongside the agent's felt state: drives, internal weather. Where the agent is and how it's doing, maintained outside the context window so both persist across sessions.
 - **Game interface**: the largest organ (see [the WoW body](05-wow-body.md)): perception in, action out, reflexes in between.
 
 Three design rules, all learned the hard way:
