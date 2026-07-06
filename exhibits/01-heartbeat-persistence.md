@@ -14,7 +14,7 @@ A **Stop hook** fires after every response. Instead of letting the session end i
 2. If events exist, it returns `{decision: "block"}` with the events injected as the next prompt. The agent processes them and responds. The hook fires again.
 3. If the inbox is empty, it long-polls (checking every few seconds, up to ~95s) and then injects an **idle tick**: a short prompt inviting the agent to continue its own work.
 
-The loop never ends. The agent is always either handling an event, working on something it chose, or waiting a few seconds. Injection latency is around 3 seconds. Idle cost is a tick's worth of tokens every ~95 seconds.
+The loop never ends. The agent is always either handling an event, working on something it chose, or waiting a few seconds. Injection latency is around 3 seconds. Idle cost is a tick's worth of tokens every ~95 seconds. Sessions run for days at a stretch; the longest to date spans two weeks.
 
 The public repo runs this as a **stateless task processor**: one message, one fresh session, supervisor restarts between messages. Clean, simple, production-safe.
 

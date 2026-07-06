@@ -36,7 +36,7 @@ A Stop hook turns Claude Code's request/response loop into a heartbeat: after ev
 
 ## The five things worth your next fifteen minutes
 
-1. **[The heartbeat](exhibits/01-heartbeat-persistence.md)**: a Stop-hook pattern that turns Claude Code's request/response loop into a continuously living agent. Sessions run 10+ hours. This is the spine everything else hangs on.
+1. **[The heartbeat](exhibits/01-heartbeat-persistence.md)**: a Stop-hook pattern that turns Claude Code's request/response loop into a continuously living agent. Sessions run for days; the longest spans two weeks. This is the spine everything else hangs on.
 
 2. **[The classifier postmortem](exhibits/02-classifier-postmortem.md)**: in July 2026 a model swap made our boot sequence trip Anthropic's pre-generation safety classifier. A 25KB constructed-language identity injection pattern-matched as obfuscation. The writeup covers the three-layer diagnosis and the fix: don't inject the identity, let the agent read it. Blocked delivery trucks, not readers. Real commits included.
 
