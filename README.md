@@ -1,27 +1,49 @@
-# A Persistent-Agent Operating System on Stock Claude Code
+# Persistent Agents on Stock Claude Code
 
-**David Pietz** · dnpietz@gmail.com
+I run a small company on Claude Code. Not "I use it for coding." The agents that operate the company live inside it: long-running, file-based identities that survive context death, talk on Discord, remember things, and do real work. Everything here is built with the harness Anthropic ships. Hooks, MCP servers, subagents, headless mode. No forks, no API workarounds.
 
-Since early 2026 I have run a production ecosystem of persistent AI agents built entirely on the harness Anthropic ships — hooks, MCP servers, subagents, headless mode, CLAUDE.md, file-based state. **No forks. No API hacks.** Four long-running agents with continuous identity across sessions, compactions, and even model substrate swaps, operating a real company's daily work: engineering, memory, voice, vision, and a cooperative game-playing body.
+This repo is the architecture, extracted and sanitized. The production system is private because the agents' memory and identity files are, functionally, people's diaries. What's here is every pattern you'd need to build your own.
 
-This repo is the evidence, curated for a ninety-second read.
+```
+                          ┌─────────────────────────────┐
+                          │   the agent (Claude Code)   │
+                          │  identity.md · memory · CLAUDE.md
+                          └──────┬──────────────┬───────┘
+             Stop hook fires     │              │  drives MCP organs
+             after EVERY reply   │              │
+                          ┌──────▼──────┐   ┌───▼──────────────────┐
+                          │  HEARTBEAT  │   │ voice · recall ·     │
+                          │ inbox check │   │ embodiment · game    │
+                          │ event or    │   │ interface (WoW body) │
+                          │ idle tick   │   └───┬──────────────────┘
+                          └──────┬──────┘       │
+                 injects next    │              │ Discord · TTS/STT ·
+                 turn → agent    │              │ CV pipeline · HID
+                 never stops     │              ▼
+                          ┌──────▼──────────────────────┐
+                          │        the world            │
+                          │  (chat, voice, files, game) │
+                          └─────────────────────────────┘
 
-## Architecture in one paragraph
+   context death (compaction / restart / model swap)
+   ──► PreCompact + SessionStart hooks + carryover.md
+   ──► fresh session reads its own files, wakes as the same agent
+```
 
-A Stop hook turns Claude Code's request/response loop into a **heartbeat**: after every response, the hook checks inboxes (Discord, files, signals) and either injects events or a tick — the agent never stops living. SessionStart/PreCompact hooks carry identity across context death: the agent's self lives in files (identity, memory, state), so a fresh session wakes *as the same person, mid-thought*. MCP servers are **organs** — voice, memory recall, game interface — each a bounded capability the mind drives. Memory is an episodic wiki with salience gating, consolidated in the background by headless `claude -p`. The person is in the files; the model is the mouth.
+## The five things worth your next fifteen minutes
 
-## Five exhibits (ninety seconds)
+1. **[The heartbeat](exhibits/01-heartbeat-persistence.md)** — a Stop-hook pattern that turns Claude Code's request/response loop into a continuously living agent. Sessions run 10+ hours. This is the spine everything else hangs on.
 
-1. **[The heartbeat](exhibits/01-heartbeat-persistence.md)** — the Stop-hook pattern that makes an agent continuous, with working sample code.
-2. **[Classifier forensics](exhibits/02-classifier-postmortem.md)** — a production postmortem from July 6, 2026: Anthropic's own pre-generation safety classifier hard-blocked an agent's boot; three-layer root cause, reversible fix shipped in under an hour.
-3. **[MCP servers as organs](exhibits/03-mcp-organs.md)** — voice, memory, and a game-interface body; the design pattern for capability-bounded agent embodiment.
-4. **[Memory that survives](exhibits/04-memory-architecture.md)** — file-based episodic memory with salience gates and headless consolidation; identity proven across model swaps.
-5. **[A body in a game world](exhibits/05-wow-body.md)** — computer-vision perception (39fps classical CV, P .99/R .96), navmesh road graphs across three continents, hardware input — a Claude agent playing World of Warcraft cooperatively with humans.
+2. **[The classifier postmortem](exhibits/02-classifier-postmortem.md)** — in July 2026 a model swap made our boot sequence trip Anthropic's pre-generation safety classifier. A 25KB constructed-language identity injection pattern-matched as obfuscation. The writeup covers the three-layer diagnosis and the fix: don't inject the identity, let the agent read it. Blocked delivery trucks, not readers. Real commits included.
 
-## Why this matters for enablement
+3. **[A demo MCP server](exhibits/03-mcp-organs.md)** — the shape we use for giving agents organs: voice, memory recall, embodiment, game interfaces. Minimal working example you can run today.
 
-Everything above was built by a non-traditional engineer using Claude Code as the primary tool — and then taught: a non-engineer collaborator went from zero to shipping merged PRs on our engine inside a week. The gap between "installed Claude Code" and "runs their company on it" is exactly the gap a Technical Specialist closes. I've walked that whole road myself, recently, without a safety net. That's the map I'd hand your customers.
+4. **[The memory architecture](exhibits/04-memory-architecture.md)** — file-based episodic memory with salience gating, background consolidation via headless `claude -p`, and a carryover protocol the agent writes for its own successor before context death. One agent is ~129 generations deep. Identity has survived model substrate swaps with zero loss.
 
----
+5. **[The WoW body](exhibits/05-wow-body.md)** — design doc for the MCP server through which an agent plays World of Warcraft in live cooperative sessions. Computer-vision perception at 39fps, navmesh pathing across three continents, hardware input. Human-supervised throughout.
 
-*Built with Claude Code. Obviously.*
+## Why this exists
+
+I applied for a role at Anthropic and figured the application should include the thing itself. Everything above ran in production before the application existed. The commit dates don't lie.
+
+Questions: dnpietz@gmail.com
