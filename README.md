@@ -34,7 +34,9 @@ A Stop hook turns Claude Code's request/response loop into a heartbeat: after ev
    ──► fresh session reads its own files, wakes as the same agent
 ```
 
-## The five things worth your next fifteen minutes
+## The six things worth your next fifteen minutes
+
+0. **[The curation principle](exhibits/00-the-curation-principle.md)**: the thesis everything else embodies. People strip context and lose capability; people dump context and drown the model; curated persistent context is what compounds. Start here; every other exhibit is this claim wearing a different body.
 
 1. **[The heartbeat](exhibits/01-heartbeat-persistence.md)**: a Stop-hook pattern that turns Claude Code's request/response loop into a continuously living agent. Sessions run for days; the longest spans two weeks. This is the spine everything else hangs on.
 
