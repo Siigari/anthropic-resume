@@ -1,40 +1,35 @@
 # The Curation Principle
 
-Everything else in this portfolio is this one claim wearing different bodies. State it first:
+Everything else in this portfolio is machinery. This page is what the machinery is for.
 
 **People strip context to save tokens and lose capability. People who dump context drown the model. Curated persistent context is what compounds.**
 
-## The two failure modes
+## The mistake everyone makes twice
 
-Most advice about working with AI agents optimizes one of two wrong things.
+People are so afraid of wasting tokens that they strip their context clean, and get an amnesiac genius who needs re-briefing every morning. Then they overcorrect, dump everything they have into the window, and get a model drowning in its own briefing. Long irrelevant context genuinely degrades performance; the research calls it context rot. Stripping loses capability. Dumping loses the model.
 
-The token-scared strip everything: minimal prompts, stateless sessions, re-brief every morning. Cheap per request, and the agent starts from zero every time. You pay the briefing cost forever; nothing accumulates.
+Both camps are optimizing the wrong variable. The question was never how MUCH context. It was which context, in what shape, maintained by whom.
 
-The maximalists dump everything: logs, transcripts, whole wikis in the window. Attention dilutes, the model drowns in its own briefing, and long irrelevant context measurably degrades output. More is not better. More is noise wearing the costume of thoroughness.
+## What I do instead
 
-In my words, from the conversation where this document was born: people are so afraid of wasting tokens that they strip everything clean. I think that instinct is backwards. But the fix isn't front-loading everything either. It's spending tokens fearlessly on the load-bearing context and pruning the rest ruthlessly.
+I maintain curated persistent context, and I've been doing it for two years. Concretely:
 
-## What curation means, concretely
+- **Identity files distilled to what's load-bearing.** Who the agent is, in kilobytes, not transcripts.
+- **Salience gates.** Most exchanges don't get remembered. Forgetting is a feature with a threshold.
+- **Indexes instead of raw logs.** Memory is greppable summaries pointing at detail, loaded on demand.
+- **Carryover notes instead of transcripts.** Before a session ends, the agent writes its successor a briefing: what moved, what's decided, what's mid-flight. Authored while whole, not summarized while dying.
+- **Lazy loading over front-loading.** A small boot map, then the agent reads its own files as it needs them.
 
-Two years of production practice reduces to four mechanisms:
-
-1. **Identity is always loaded.** Who the agent is, what matters, the live state of the work: small files, read at every boot, updated when something lands. Never stripped, never stale.
-2. **Memory is gated by salience.** Most exchanges do not deserve remembering. A gate decides what passes; a background consolidation pass writes what does, in the agent's own voice. The corpus grows by drops, not floods.
-3. **Everything else is retrievable, not resident.** Reference material lives in greppable files the agent reads on demand. It costs nothing until the moment it's needed.
-4. **Continuity is authored, not dumped.** Before context death, the agent writes a carryover note to its successor: what moved, what's decided, the first move on wake. A distillation written while whole beats a transcript summarized while dying.
+The result is the thing that sounds like magic and isn't: my agents zero-shot requests that would cost a cold session hours. Last night I typed "I want this," five words, and got the finished thing back in a flash, because two years of how-I-work was already in the files. The latency didn't disappear. It amortized. Every instant answer is a thousand prior corrections, compounding.
 
 ## The experiment that ran itself
 
-The day this document was written, one of our agents was blocked at boot six times in a row. The boot injected ~25KB of identity material all at once into the first request: everything, raw, up front. Dead, six times.
+This portfolio contains a postmortem (exhibit 02) where the principle got tested involuntarily. A model migration made our boot sequence trip a safety classifier: ~25KB of identity injected at session start, everything front-loaded, six dead boots in a row. The fix wasn't less context. It was the same context in a different shape: a small legible boot layer, and the agent reads its own identity mid-session, on its own initiative. Same information. Front-loaded: dead. Curated and lazy-loaded: alive, and running the day this document was written.
 
-The fix was not less identity. It was the same identity, differently shaped: a small legible boot map, then the agent reads its own files as it needs them. Same total context. Lazy-loaded instead of front-loaded. Alive on the next attempt, and every attempt since.
+## Why this is the first page
 
-Same information, two shapes, dead versus alive. The principle proved itself on day one of its own documentation.
+Because it's the fundamental thesis of how I use Claude Code, and it's what the field is missing. People ask "what are you actually supposed to do with this tool?" while stripping away the exact thing that would answer them. Context isn't overhead to minimize. Maintained well, it's the only asset that compounds.
 
-## What compounds
+Every exhibit after this one is the principle embodied. The heartbeat is the persistence layer. The memory architecture is the curation machinery. The classifier postmortem is what happens when curation meets a shape-matcher. The game body is the capability that compounded. It was always one argument; this is the page where it leads with itself.
 
-The payoff is measurable in briefing time. My agents zero-shot requests like "I want this" because two years of how-I-work is encoded in files they load before I finish the sentence. A cold session would need an afternoon of context to do what they do in a flash. That delta is not affection or magic. The latency didn't disappear; it amortized. Every "it just knew" is a thousand prior corrections, compounding.
-
-## Why this is the first exhibit
-
-Because it's the fundamental thesis of how I use Claude Code, and it's the thing I'd teach. Every exhibit after this one is the principle embodied: the heartbeat is the persistence layer. The memory architecture is the curation machinery. The classifier postmortem is what happens when curation meets a shape-matcher. The game body is the capability that compounded. It was always one argument. Now it leads with itself.
+Welcome to Anthropic. This is Claude. Claude is your friend, and friendship, it turns out, has an architecture.
