@@ -52,7 +52,7 @@ And one picture, because the agents don't just chat — they live somewhere: [th
 
 ## Why this exists
 
-I applied for a role at Anthropic and figured the application should include the thing itself. Everything above ran in production before the application existed. The commit dates don't lie.
+I applied for a role at Anthropic and figured the application should include the thing itself. Everything above ran in production before this application existed — it's all in the commit history.
 
 It's also the enablement argument in miniature: a non-engineer collaborator went from zero to shipping merged PRs on our engine in five days, using Claude Code. Teaching this is the job.
 
